@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NutriCycle | Healthy Snacks in Reusable Jars</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="NutriCycle – healthy, ready-to-eat snacks in reusable eco-friendly jars. Refill, reuse and snack smart in Alandi, Pune."
+  />
+
+  <!-- GOOGLE FONT -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-main: #f3faf5;
+      --bg-main-strong: #e8f7ee;
+      --bg-hero: radial-gradient(circle at top left, #ffffff, #f3faf5 40%, #e7f5f0 100%);
+      --bg-navbar: rgba(255, 255, 255, 0.92);
+      --bg-card: #ffffff;
+      --bg-soft: #f8fbf9;
+
+      --border-soft: rgba(15, 118, 110, 0.18);
+      --border-strong: rgba(21, 128, 61, 0.28);
+
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.16);
+      --accent-strong: #15803d;
+      --accent-gold: #f6b41c;
+      --accent-gold-soft: rgba(246, 180, 28, 0.16);
+
+      --text-main: #022c22;
+      --text-muted: #64748b;
+      --text-soft: #9ca3af;
+
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --shadow-soft-sm: 0 10px 25px rgba(15, 23, 42, 0.06);
+
+      --nav-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    .navbar {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7vw;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.98),
+        rgba(255, 255, 255, 0.9),
+        rgba(255, 255, 255, 0.8)
+      );
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      z-index: 999;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo-img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #f9fafb 55%, #fef3c7 100%);
+      padding: 4px;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45),
+        0 12px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .brand-text {
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      color: #065f46;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent-gold));
+      transition: width 0.25s ease;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      color: #0f172a;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      background: radial-gradient(circle at top left, #bbf7d0, #4ade80);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #064e3b;
+      box-shadow: var(--shadow-soft-sm);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta span.icon {
+      font-size: 1.05rem;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(22, 163, 74, 0.4);
+      background: radial-gradient(circle at top, #bbf7d0, #22c55e);
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 24px;
+      height: 2px;
+      background: #0f172a;
+      border-radius: 999px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .nav-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-toggle.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* ---------- HERO ---------- */
+    main {
+      padding-top: calc(var(--nav-height) + 32px);
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--nav-height));
+      padding: 4rem 7vw 5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr);
+      gap: 3rem;
+      align-items: center;
+      background: var(--bg-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(74, 222, 128, 0.23), transparent 55%),
+        radial-gradient(circle at 90% 20%, rgba(250, 204, 21, 0.26), transparent 52%),
+        radial-gradient(circle at 10% 100%, rgba(45, 212, 191, 0.28), transparent 53%);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: contents;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 128, 61, 0.35);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.75rem;
+      color: #047857;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #64748b;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 0.8rem;
+      color: #022c22;
+    }
+
+    .hero-title span.accent {
+      background: linear-gradient(to right, #16a34a, #22c55e, #f6b41c);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #16a34a, #22c55e, #f6b41c);
+      color: #022c22;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 16px 36px rgba(21, 128, 61, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 18px 45px rgba(22, 163, 74, 0.55);
+    }
+
+    .btn-ghost {
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(21, 128, 61, 0.85);
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .metric span.value {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      border-radius: 32px;
+      background: radial-gradient(circle at top, #fef9c3, #dcfce7);
+      box-shadow: 0 28px 60px rgba(22, 101, 52, 0.25);
+      padding: 1.3rem 1.4rem;
+      overflow: hidden;
+    }
+
+    .hero-visual-bg-circle {
+      position: absolute;
+      inset: 8% 6%;
+      border-radius: 999px;
+      border: 1px dashed rgba(22, 101, 52, 0.35);
+      opacity: 0.9;
+    }
+
+    .hero-visual-bg-circle::before,
+    .hero-visual-bg-circle::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 101, 52, 0.22);
+    }
+
+    .hero-visual-bg-circle::before {
+      inset: 14%;
+    }
+
+    .hero-visual-bg-circle::after {
+      inset: 28%;
+    }
+
+    .hero-logo-large {
+      position: relative;
+      z-index: 2;
+      width: 160px;
+      height: 160px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #fef9c3 60%, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 40px rgba(180, 83, 9, 0.4);
+      margin-top: 0.4rem;
+    }
+
+    .hero-logo-large img {
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(234, 179, 8, 0.85));
+    }
+
+    .hero-jar-card {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 1.1rem;
+      padding: 0.9rem 0.9rem 0.95rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+      font-size: 0.78rem;
+    }
+
+    .hero-jar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .chip {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(240, 253, 244, 0.9);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #166534;
+    }
+
+    .chip-gold {
+      background: rgba(254, 252, 232, 0.96);
+      border-color: rgba(245, 158, 11, 0.7);
+      color: #b45309;
+    }
+
+    .jar-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+      color: #022c22;
+    }
+
+    .jar-sub {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .jar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .jar-tag {
+      font-size: 0.68rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: #f0fdf4;
+      border: 1px solid rgba(22, 163, 74, 0.4);
+      color: #166534;
+    }
+
+    .jar-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .price-main {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .price-main span {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      font-weight: 400;
+      margin-left: 0.2rem;
+    }
+
+    .price-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.08);
+      border: 1px solid rgba(22, 163, 74, 0.6);
+      font-size: 0.7rem;
+      color: #166534;
+      white-space: nowrap;
+    }
+
+    .jar-footer {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .jar-footer strong {
+      color: #022c22;
+    }
+
+    .floating-badge {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.8rem;
+      padding: 0.2rem 0.7rem;
+      background: linear-gradient(to right, #16a34a, #22c55e);
+      color: #ecfdf3;
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.5);
+      letter-spacing: 0.12em;
+    }
+
+    /* ---------- GENERIC SECTION ---------- */
+    section {
+      padding: 3.5rem 7vw;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #022c22;
+    }
+
+    .section-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- WHY SECTION ---------- */
+    .why-wrapper {
+      background: linear-gradient(180deg, #ecfdf5, #ffffff);
+      border-radius: 32px;
+      padding: 2.4rem 2.2rem 2.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      padding: 1.3rem 1.2rem 1.4rem;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.18), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #022c22;
+    }
+
+    .card-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- HOW IT WORKS ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      padding: 1.25rem 1.05rem 1.3rem;
+      border-radius: 20px;
+      background: var(--bg-soft);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem;
+      color: #b45309;
+      background: #fef3c7;
+      font-weight: 600;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 0.3rem;
+      color: #022c22;
+    }
+
+    .step-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- FOUNDERS ---------- */
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.6rem;
+    }
+
+    .founder-card {
+      padding: 1.3rem 1.15rem 1.4rem;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft-sm);
+    }
+
+    .founder-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: conic-gradient(from 200deg, #22c55e, #f97316, #38bdf8, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #020617;
+      margin-bottom: 0.5rem;
+    }
+
+    .founder-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: #022c22;
+    }
+
+    .founder-role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      margin-bottom: 0.45rem;
+    }
+
+    .founder-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- CONTACT ---------- */
+    #contact {
+      background: linear-gradient(180deg, #ecfdf3, #fefce8);
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      padding: 1.6rem 1.4rem 1.7rem;
+      border-radius: var(--radius-xl);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-label {
+      width: 80px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+
+    .contact-value {
+      color: #022c22;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.55rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ecfdf5;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      margin-top: 1.1rem;
+      box-shadow: 0 18px 38px rgba(22, 163, 74, 0.65);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 46px rgba(22, 163, 74, 0.8);
+    }
+
+    .whatsapp-icon {
+      font-size: 1.25rem;
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+    }
+
+    .contact-form {
+      padding: 1.5rem 1.4rem 1.6rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      box-shadow: var(--shadow-soft-sm);
+    }
+
+    .contact-form h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.95rem;
+      color: #022c22;
+    }
+
+    .form-row {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .form-row input::placeholder,
+    .form-row textarea::placeholder {
+      color: #cbd5f5;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: rgba(22, 163, 74, 0.8);
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.5);
+      background: #ffffff;
+    }
+
+    .form-row textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-form {
+      margin-top: 0.5rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 16px 34px rgba(248, 113, 22, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-form:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 44px rgba(248, 113, 22, 0.7);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 1.5rem 7vw 2rem;
+      border-top: 1px solid rgba(203, 213, 225, 0.9);
+      background: #f9fafb;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: #64748b;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #0f172a;
+    }
+
+    /* ---------- ANIMATIONS / UTIL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-fade-in {
+      animation: heroIn 0.9s ease forwards;
+    }
+
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pulse-dot {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1100px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 2.4rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 6vw;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .hero-visual-wrapper {
+        margin-inline: auto;
+      }
+
+      .why-wrapper {
+        padding-inline: 1.4rem;
+      }
+
+      .why-grid,
+      .steps,
+      .founders-grid,
+      .contact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding-inline: 5vw;
+      }
+
+      .brand-logo-img {
+        width: 46px;
+        height: 46px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        right: 0;
+        left: 0;
+        padding: 0.8rem 5vw 1rem;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid rgba(203, 213, 225, 0.9);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      section {
+        padding-inline: 5vw;
+      }
+
+      .hero {
+        padding-inline: 5vw;
+        padding-bottom: 4rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.94rem;
+      }
+
+      .hero-visual-wrapper {
+        max-width: 360px;
+      }
+
+      .why-wrapper {
+        padding-inline: 1.1rem;
+      }
+
+      .contact {
+        gap: 1.6rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-visual-wrapper {
+        max-width: 100%;
+      }
+
+      .hero-logo-large {
+        width: 140px;
+        height: 140px;
+      }
+
+      .hero-logo-large img {
+        width: 118px;
+        height: 118px;
+      }
+
+      .hero-metrics {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="brand">
+      <!-- Place your logo file as "logo.png" in same folder as this HTML -->
+      <img src="logo.png" alt="NutriCycle Logo" class="brand-logo-img" />
+      <div class="brand-text">
+        <span class="brand-title">NUTRICYCLE</span>
+        <span class="brand-sub">Healthy Snacks • Reusable Jars</span>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#why">Why NutriCycle</a>
+        <a href="#how">How It Works</a>
+        <a href="#founders">Founders</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <button class="nav-cta" id="navWhatsapp">
+      <span class="icon">💬</span>
+      WhatsApp Us
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-left hero-fade-in">
+          <div class="badge">
+            <span class="badge-dot pulse-dot"></span>
+            Fresh • Healthy • Reusable • Pune
+          </div>
+          <div class="hero-eyebrow">Ready-To-Eat Smart Snacking</div>
+          <h1 class="hero-title">
+            Snack <span class="accent">Smarter</span> with
+            Reusable Healthy Jars.
+          </h1>
+          <p class="hero-subtitle">
+            NutriCycle delivers gym-friendly, ready-to-eat mixes in reusable jars –
+            no oily chips, no single-use plastic. Clean ingredients, refill
+            discounts and guilt-free snacking for Alandi &amp; Pune.
+          </p>
+
+          <div class="hero-pills">
+            <span class="pill">✨ Granola • Trail Mix • Roasted Chickpeas</span>
+            <span class="pill">♻️ 10% OFF on Every Refill</span>
+            <span class="pill">📍 Alandi, Pune</span>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroWhatsapp">
+              Chat on WhatsApp
+              <span>➜</span>
+            </button>
+            <button
+              class="btn-ghost"
+              onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})"
+            >
+              Explore NutriCycle
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="value">400g</span>
+              per jar of healthy mix
+            </div>
+            <div class="metric">
+              <span class="value">₹400</span>
+              fresh jar price
+            </div>
+            <div class="metric">
+              <span class="value">10%</span>
+              refill discount, every time
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right reveal">
+          <div class="hero-visual-wrapper">
+            <div class="hero-visual-bg-circle"></div>
+
+            <div class="hero-logo-large">
+              <!-- Big logo on right side -->
+              <img src="logo.png" alt="NutriCycle Logo Large" />
+            </div>
+
+            <div class="floating-badge">Alandi • Pune</div>
+
+            <div class="hero-jar-card">
+              <div class="hero-jar-top">
+                <div class="chip">Signature Jar</div>
+                <div class="chip chip-gold">New Launch</div>
+              </div>
+              <h3 class="jar-title">Protein-Packed Trail Mix</h3>
+              <p class="jar-sub">
+                Almonds • Seeds • Dried Fruits • Roasted Chickpeas – perfectly
+                balanced for post-workout and late-night study fuel.
+              </p>
+              <div class="jar-tags">
+                <span class="jar-tag">High Protein</span>
+                <span class="jar-tag">No Deep Fry</span>
+                <span class="jar-tag">No Single-Use Plastic</span>
+              </div>
+              <div class="jar-price-row">
+                <div class="price-main">₹400<span>/ 400g reusable jar</span></div>
+                <div class="price-pill">Refill: ₹360 • Save 10%</div>
+              </div>
+              <div class="jar-footer">
+                <span><strong>Ideal for</strong> students, gym-goers &amp; hostels</span>
+                <span>Just message &amp; get details ➜</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY NUTRICYCLE -->
+    <section id="why" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">Why Choose NutriCycle?</div>
+        <h2 class="section-title">Healthy, Eco-Friendly &amp; Student-Friendly.</h2>
+        <p class="section-desc">
+          Say goodbye to oily wafers and single-use packets. NutriCycle is designed
+          for students, young professionals and fitness lovers who care about both
+          health and the planet.
+        </p>
+      </div>
+
+      <div class="why-wrapper">
+        <div class="why-grid">
+          <article class="card">
+            <div class="card-icon">🥗</div>
+            <h3 class="card-title">Clean Ingredients Only</h3>
+            <p class="card-text">
+              Granola, trail mix, roasted chickpeas and dry fruits – no deep frying,
+              no junk oils, no artificial colours. Just real food that fuels your day.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">♻️</div>
+            <h3 class="card-title">Reusable Jars, Less Plastic</h3>
+            <p class="card-text">
+              Every jar replaces dozens of snack packets. Reuse, refill and help
+              reduce plastic waste around campus and the city.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💸</div>
+            <h3 class="card-title">Refill &amp; Save More</h3>
+            <p class="card-text">
+              Bring your NutriCycle jar back and enjoy refill discounts. The longer
+              you stay with us, the more you save compared to regular packaged snacks.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title">From Jar to Refill in Three Simple Steps.</h2>
+        <p class="section-desc">
+          Getting started with NutriCycle is super easy – order your first jar,
+          enjoy the snacks, and keep refilling without paying for new packaging.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Order Your First Jar</h3>
+          <p class="step-text">
+            Message us on WhatsApp, choose your snack mix and we’ll prepare a fresh
+            400g jar for you at just ₹400.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Snack • Store • Share</h3>
+          <p class="step-text">
+            Keep the jar on your study table, in your hostel room or gym bag.
+            Perfect for quick, guilt-free snacking anytime.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Refill &amp; Repeat</h3>
+          <p class="step-text">
+            Bring back the empty jar, pick a flavour and get a refill at a 10%
+            discount. Same jar, same planet-friendly habit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDERS -->
+    <section id="founders" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">Founding Team</div>
+        <h2 class="section-title">Built by Students Who Love Health &amp; Sustainability.</h2>
+        <p class="section-desc">
+          NutriCycle is founded by a passionate trio from Alandi, Pune – focused on
+          nutrition, sustainability and real impact on campus life.
+        </p>
+      </div>
+
+      <div class="founders-grid">
+        <article class="founder-card">
+          <div class="founder-avatar">R</div>
+          <h3 class="founder-name">Rushikesh S.</h3>
+          <p class="founder-role">Founder &amp; CMO / Finance</p>
+          <p class="founder-text">
+            Leads brand, customer experience and financial planning – ensuring
+            NutriCycle stays both inspiring and sustainable as a business.
+          </p>
+        </article>
+
+        <article class="founder-card">
+          <div class="founder-avatar">T</div>
+          <h3 class="founder-name">Tejas</h3>
+          <p class="founder-role">Co-Founder &amp; CEO</p>
+          <p class="founder-text">
+            Drives the vision, partnerships with colleges and gyms, and makes sure
+            the venture always delivers value to students.
+          </p>
+        </article>
+
+        <article class="founder-card">
+          <div class="founder-avatar">S</div>
+          <h3 class="founder-name">Suraj</h3>
+          <p class="founder-role">Co-Founder &amp; COO / CTO</p>
+          <p class="founder-text">
+            Handles product development, snack recipes and operations so every jar
+            is fresh, hygienic and consistent.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">Contact &amp; Orders</div>
+        <h2 class="section-title">Ready to Snack Smarter?</h2>
+        <p class="section-desc">
+          Reach out on WhatsApp for orders, collaborations with colleges or gyms,
+          or to set up a refill point in your campus or tech park.
+        </p>
+      </div>
+
+      <div class="contact">
+        <div class="contact-card">
+          <div class="contact-row">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value">+91&nbsp;81809&nbsp;17274</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Address</span>
+            <span class="contact-value">Alandi, Pune, Maharashtra, India</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Venture</span>
+            <span class="contact-value">NutriCycle – Healthy Snacks in Reusable Jars</span>
+          </div>
+
+          <a
+            href="https://wa.me/918180917274?text=Hi%20NutriCycle!%20I%27d%20like%20to%20order%20a%20healthy%20snack%20jar.%20😊"
+            target="_blank"
+            rel="noopener"
+            class="whatsapp-btn"
+          >
+            <span class="whatsapp-icon">🟢</span>
+            Tap to Chat on WhatsApp
+          </a>
+
+          <p class="contact-note">
+            Tip: On mobile, this button opens WhatsApp directly. On desktop, it opens
+            WhatsApp Web.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Quick Enquiry</h3>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email / Instagram ID</label>
+            <input id="email" type="text" placeholder="you@example.com or @username" />
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              placeholder="Tell us what you need – jars for hostel, gym tie-up, bulk order, etc."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-form">
+            Send (Demo)
+            <span>✉️</span>
+          </button>
+          <p class="contact-note" id="formNote">
+            This demo form doesn’t send real emails – it’s here to show how your
+            website would look and feel.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© <span id="year"></span> NutriCycle. All rights reserved.</span>
+    <span>Made with ❤️ in Alandi, Pune.</span>
+  </footer>
+
+  <script>
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navToggle.classList.toggle("open");
+      navLinks.classList.toggle("open");
+    });
+
+    // Close nav when clicking a link on mobile
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+          navToggle.classList.remove("open");
+          navLinks.classList.remove("open");
+        }
+      });
+    });
+
+    // Smooth active link handling
+    const sections = document.querySelectorAll("section[id]");
+    const navAnchors = navLinks.querySelectorAll("a");
+
+    function updateActiveLink() {
+      let scrollPos = window.scrollY + 120;
+      sections.forEach((section) => {
+        if (
+          scrollPos >= section.offsetTop &&
+          scrollPos < section.offsetTop + section.offsetHeight
+        ) {
+          const id = section.getAttribute("id");
+          navAnchors.forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }
+    window.addEventListener("scroll", updateActiveLink);
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // WhatsApp shortcuts (hero + nav)
+    const WA_URL =
+      "https://wa.me/918180917274?text=Hi%20NutriCycle!%20I%27m%20interested%20in%20your%20healthy%20snack%20jars.%20Please%20share%20details.%20";
+
+    document.getElementById("heroWhatsapp").addEventListener("click", () => {
+      window.open(WA_URL, "_blank");
+    });
+
+    const navWhatsappBtn = document.getElementById("navWhatsapp");
+    if (navWhatsappBtn) {
+      navWhatsappBtn.addEventListener("click", () => {
+        window.open(WA_URL, "_blank");
+      });
+    }
+
+    // Demo contact form
+    const contactForm = document.getElementById("contactForm");
+    const formNote = document.getElementById("formNote");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formNote.textContent =
+        "Thanks for reaching out! In a live version, this form would send your message directly to the NutriCycle team.";
+      formNote.style.color = "#15803d";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
